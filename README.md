@@ -51,7 +51,6 @@
 - 🔒 **Variáveis de ambiente** seguras
 
 ### 📦 **Empacotamento**
-- 🖥️ **Electron** para desktop (Linux/Windows)
 - 📱 **PWA** com service worker
 - 🔄 **Auto-update** em produção
 - 📦 **Build otimizado** para produção
@@ -70,12 +69,9 @@
 ### **Processamento**
 - **[Marked](https://marked.js.org/)** - Parser Markdown
 - **[Highlight.js](https://highlightjs.org/)** - Syntax highlighting
-- **[JWT Decode](https://github.com/auth0/jwt-decode)** - Decodificação JWT
 
 ### **Empacotamento**
-- **[Electron](https://www.electronjs.org/)** - Aplicação desktop
 - **[Vite PWA](https://vite-pwa-org.netlify.app/)** - Progressive Web App
-- **[Electron Builder](https://www.electron.build/)** - Build de distribuição
 
 ---
 
@@ -83,8 +79,8 @@
 
 ### **Pré-requisitos**
 ```bash
-# Node.js 18+ e npm
-node --version  # v18.0.0+
+# Node.js 20+ e npm
+node --version  # v20.19.0+
 npm --version   # 8.0.0+
 ```
 
@@ -114,8 +110,8 @@ VITE_PORT=2002
 
 **Crie um arquivo `.env.local`** (secrets - NÃO versionar):
 ```env
-# Token JWT para autenticação da API
-VITE_API_TOKEN=G#o1tj67G6^0Ok53KGfIPoSB
+# WEB_SECRET da API. Vai dentro do bundle: trate como público
+VITE_API_TOKEN="<WEB_SECRET da API>"
 ```
 
 ### **4. Execute o projeto**
@@ -142,12 +138,10 @@ npm run build
 | Comando | Descrição |
 |---------|-----------|
 | `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` | Build para produção |
+| `npm run build` | Sobe a versão e gera `docs/`, que o GitHub Pages publica |
 | `npm run serve` | Preview do build |
-| `npm run app:build` | Build Electron (Linux) |
-| `npm run app:buildWin` | Build Electron (Windows) |
-| `npm run electron` | Executar Electron em dev |
-| `npm run dev:electron` | Dev + Electron simultâneo |
+| `npm run build:check` | Build em `dist/`, sem mexer no que está publicado |
+| `npm run typecheck` | Verificação de tipos |
 
 ---
 
@@ -159,7 +153,7 @@ npm run build
 |----------|-----------|--------|
 | `VITE_API_TEXT_URL` | URL da API principal | `http://localhost:8000` |
 | `VITE_API_AUDIO_URL` | URL da API de áudio | `http://localhost:8010` |
-| `VITE_API_TOKEN` | Token JWT da API | `G#o1tj67G6^0Ok53KGfIPoSB` |
+| `VITE_API_TOKEN` | `WEB_SECRET` da API, trocado por JWT | — |
 | `VITE_SERVER` | Servidor local | `localhost` |
 | `VITE_PORT` | Porta local | `2002` |
 
@@ -167,9 +161,9 @@ npm run build
 
 O backend deve ter as seguintes variáveis configuradas:
 ```env
-JWT_SECRET="PF&o*8pKNytdxAtz!DOsa6nRkJxMB@X7D7ThbPwzP%E*bQ!*"
+JWT_SECRET="<gere com: openssl rand -base64 48>"
 JWT_EXPIRY_HOURS=24
-WEB_SECRET="G#o1tj67G6^0Ok53KGfIPoSB"
+WEB_SECRET="<gere com: openssl rand -hex 24>"
 ```
 
 ---
@@ -186,7 +180,7 @@ Content-Type: application/json
 
 {
   "client_name": "web_client",
-  "client_secret": "G#o1tj67G6^0Ok53KGfIPoSB"
+  "client_secret": "<WEB_SECRET>"
 }
 ```
 
