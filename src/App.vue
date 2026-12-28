@@ -3,8 +3,6 @@ import { nextTick, ref } from "vue";
 import { useTheme } from "vuetify";
 import globalState from "@/store/globalState";
 
-import $ from "jquery";
-
 globalState.theme = useTheme();
 
 let install = ref(false);
@@ -35,9 +33,6 @@ nextTick(() => {
       install.value = false;
     }, 10000);
   });
-
-  //@ts-ignore
-  window.$ = $;
 
 });
 </script>

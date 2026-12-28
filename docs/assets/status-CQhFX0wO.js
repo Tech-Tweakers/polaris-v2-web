@@ -1,0 +1,1 @@
+import{h as e}from"./healthService-D3_XBJJq.js";import{d as s,o as r,c as o,t as n,r as c,a as l}from"./index-BeIGD8v8.js";const m=s({__name:"status",setup(u){const t=c("checking...");return r(async()=>{try{const a=await e.getHealthStatus();t.value=a.status}catch{t.value="error"}}),(a,i)=>(l(),o("div",null,n(t.value),1))}});export{m as default};
